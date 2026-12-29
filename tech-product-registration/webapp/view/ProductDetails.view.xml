@@ -1,0 +1,59 @@
+
+<mvc:View
+    controllerName="com.aditya.techproductregistration.controller.ProductDetails"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page
+        title="Product Details"
+        showNavButton="true"
+        navButtonPress="onNavBack">
+
+        <content>
+
+            <VBox class="sapUiResponsiveContentPadding">
+
+                <Title
+                    text="Registered Product"
+                    level="H2"
+                    class="sapUiSmallMarginBottom"/>
+
+                <ObjectHeader
+                    title="{product>/productName}"
+                    intro="Product Information"
+                    number="{product>/price}"
+                    numberUnit="INR">
+
+                    <attributes>
+
+                        <ObjectAttribute
+                            title="Product ID"
+                            text="{product>/productId}"/>
+
+                        <ObjectAttribute
+                            title="Brand"
+                            text="{product>/brand}"/>
+
+                    </attributes>
+
+                </ObjectHeader>
+
+                <MessageStrip
+                    text="Product registered successfully!"
+                    type="Success"
+                    showIcon="true"
+                    class="sapUiMediumMarginTop"/>
+
+                <Button
+                    text="Back to Registration"
+                    icon="sap-icon://nav-back"
+                    press="onNavBack"
+                    class="sapUiMediumMarginTop"/>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

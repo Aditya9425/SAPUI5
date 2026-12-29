@@ -1,0 +1,74 @@
+
+<mvc:View
+    controllerName="com.aditya.techproductregistration.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page
+        title="Tech Product Registration"
+        showNavButton="false">
+
+        <content>
+            <VBox
+                class="sapUiResponsiveContentPadding"
+                width="100%">
+
+                <Title
+                    text="Register New Product"
+                    level="H2"
+                    class="sapUiSmallMarginBottom"/>
+
+                <Label
+                    text="Product Name"
+                    labelFor="productNameInput"/>
+
+                <Input
+                    id="productNameInput"
+                    placeholder="Enter product name"
+                    value="{product>/productName}"
+                    class="sapUiSmallMarginBottom"/>
+
+                <Label
+                    text="Product ID"
+                    labelFor="productIdInput"/>
+
+                <Input
+                    id="productIdInput"
+                    placeholder="Enter product ID"
+                    value="{product>/productId}"
+                    class="sapUiSmallMarginBottom"/>
+
+                <Label
+                    text="Brand"
+                    labelFor="brandInput"/>
+
+                <Input
+                    id="brandInput"
+                    placeholder="Enter brand name"
+                    value="{product>/brand}"
+                    class="sapUiSmallMarginBottom"/>
+
+                <Label
+                    text="Price (₹)"
+                    labelFor="priceInput"/>
+
+                <Input
+                    id="priceInput"
+                    type="Number"
+                    placeholder="Enter product price"
+                    value="{product>/price}"
+                    class="sapUiSmallMarginBottom"/>
+
+                <Button
+                    text="Submit"
+                    type="Emphasized"
+                    icon="sap-icon://accept"
+                    press="onSubmit"
+                    class="sapUiSmallMarginTop"/>
+
+            </VBox>
+        </content>
+
+    </Page>
+
+</mvc:View>

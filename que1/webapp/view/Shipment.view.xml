@@ -1,0 +1,54 @@
+
+<mvc:View
+    controllerName="com.aditya.que1.controller.Shipment"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Shipment Information">
+
+        <content>
+            <VBox
+                class="sapUiResponsiveContentPadding"
+                width="100%">
+
+                <Title
+                    text="Shipment Details"
+                    level="H2"
+                    class="sapUiSmallMarginBottom"/>
+
+                <ObjectHeader
+                    title="{shipment>/shipmentId}"
+                    intro="{shipment>/customerName}"
+                    number="{shipment>/weight}"
+                    numberUnit="kg">
+
+                    <attributes>
+
+                        <ObjectAttribute
+                            title="Origin"
+                            text="{shipment>/origin}"/>
+
+                        <ObjectAttribute
+                            title="Destination"
+                            text="{shipment>/destination}"/>
+
+                        <ObjectAttribute
+                            title="Expected Delivery"
+                            text="{shipment>/expectedDelivery}"/>
+
+                    </attributes>
+
+                    <statuses>
+                        <ObjectStatus
+                            text="{shipment>/status}"
+                            state="Information"/>
+                    </statuses>
+
+                </ObjectHeader>
+
+            </VBox>
+        </content>
+
+    </Page>
+
+</mvc:View>

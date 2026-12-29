@@ -1,0 +1,99 @@
+
+{
+  "_version": "1.90.0",
+  "sap.app": {
+    "id": "com.aditya.productmanagement.productmanagementapp",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.34.0",
+      "toolsId": "f2ff319e-0892-4438-aa70-a07c89cd5696"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.154.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.aditya.productmanagement.productmanagementapp.i18n.i18n"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.aditya.productmanagement.productmanagementapp.view",
+        "async": true,
+        "viewPath": "com.aditya.productmanagement.productmanagementapp.view"
+      },
+      "routes": [
+        {
+          "name": "Routeproduct-management-app",
+          "pattern": ":?query:",
+          "target": [
+            "Targetproduct-management-app"
+          ]
+        }
+      ],
+      "targets": {
+        "Targetproduct-management-app": {
+          "id": "product-management-app",
+          "name": "product-management-app"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.aditya.productmanagement.productmanagementapp.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

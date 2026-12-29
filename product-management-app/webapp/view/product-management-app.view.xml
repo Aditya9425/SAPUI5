@@ -1,0 +1,146 @@
+
+<mvc:View
+    controllerName="com.aditya.productmanagement.productmanagementapp.controller.product-management-app"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page
+        id="page"
+        title="Product Management"
+        showHeader="true">
+
+        <content>
+            <VBox class="sapUiMediumMargin">
+
+                <Title
+                    text="Product Master"
+                    level="H2" />
+
+                <Text
+                    text="Manage your product catalogue, pricing and validity."
+                    class="sapUiSmallMarginBottom" />
+
+                <HBox
+                    wrap="Wrap"
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    class="sapUiSmallMarginBottom">
+
+                    <VBox>
+                        <Label text="Total Products" />
+                        <ObjectNumber
+                            number="{products>/productCount}"
+                            emphasized="true" />
+                    </VBox>
+
+                    <Button
+                        text="Add Product"
+                        type="Emphasized"
+                        icon="sap-icon://add"
+                        press=".onAddProduct" />
+
+                </HBox>
+
+                <SearchField
+                    width="100%"
+                    placeholder="Search by product name or ID..."
+                    liveChange=".onSearch"
+                    class="sapUiSmallMarginBottom" />
+
+                <Table
+                    id="productTable"
+                    items="{products>/products}"
+                    growing="true"
+                    growingScrollToLoad="true"
+                    inset="false">
+
+                    <headerToolbar>
+                        <Toolbar>
+                            <Title
+                                text="Products"
+                                level="H3" />
+                        </Toolbar>
+                    </headerToolbar>
+
+                    <columns>
+                        <Column>
+                            <Text text="Product" />
+                        </Column>
+
+                        <Column>
+                            <Text text="Product ID" />
+                        </Column>
+
+                        <Column>
+                            <Text text="Category" />
+                        </Column>
+
+                        <Column
+                            minScreenWidth="Tablet"
+                            demandPopin="true">
+                            <Text text="Size" />
+                        </Column>
+
+                        <Column
+                            hAlign="End"
+                            minScreenWidth="Tablet"
+                            demandPopin="true">
+                            <Text text="MRP" />
+                        </Column>
+
+                        <Column hAlign="End">
+                            <Text text="Actions" />
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+
+                                <ObjectIdentifier
+                                    title="{products>product}"
+                                    text="{products>brand}" />
+
+                                <Text
+                                    text="{products>productId}" />
+
+                                <Text
+                                    text="{products>category}" />
+
+                                <Text
+                                    text="{products>size}" />
+
+                                <ObjectNumber
+                                    number="{products>mrp}"
+                                    unit="{products>currency}" />
+
+                                <HBox
+                                    justifyContent="End"
+                                    renderType="Bare">
+
+                                    <Button
+                                        icon="sap-icon://edit"
+                                        type="Transparent"
+                                        tooltip="Edit Product"
+                                        press=".onEditProduct" />
+
+                                    <Button
+                                        icon="sap-icon://delete"
+                                        type="Transparent"
+                                        tooltip="Delete Product"
+                                        press=".onDeleteProduct" />
+
+                                </HBox>
+
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+
+            </VBox>
+        </content>
+
+    </Page>
+
+</mvc:View>

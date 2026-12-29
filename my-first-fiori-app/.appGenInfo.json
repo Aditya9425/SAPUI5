@@ -1,0 +1,23 @@
+{
+  "generationParameters": {
+    "generationDate": "Mon Dec 28 2026 10:36:48 GMT+0530 (India Standard Time)",
+    "generatorPlatform": "Visual Studio Code",
+    "serviceType": "None",
+    "metadataFilename": "",
+    "serviceUrl": "N/A",
+    "appName": "my-first-fiori-app",
+    "appTitle": "My First Fiori App",
+    "appDescription": "My first SAPUI5 freestyle application",
+    "appNamespace": "com.aditya.myfirstfioriapp",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.154.1",
+    "enableEslint": true,
+    "enableTypeScript": false,
+    "showMockDataInfo": false,
+    "generatorVersion": "1.34.0",
+    "template": "Basic",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}

@@ -1,0 +1,109 @@
+
+<mvc:View
+    controllerName="com.aditya.myfirstfioriapp.myfirstfioriapp.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page id="page" title="My Tasks">
+
+        <content>
+            <VBox class="sapUiMediumMargin">
+
+                <Title
+                    text="Welcome to your workspace"
+                    level="H2"/>
+
+                <Text
+                    text="Manage your daily learning goals."
+                    class="sapUiSmallMarginBottom"/>
+
+                <!-- Task Statistics -->
+                <HBox
+                    justifyContent="SpaceBetween"
+                    wrap="Wrap"
+                    class="sapUiSmallMarginBottom">
+
+                    <ObjectStatus
+                        title="Total Tasks"
+                        text="{tasks>/totalTasks}"
+                        state="Information"/>
+
+                    <ObjectStatus
+                        title="Pending"
+                        text="{tasks>/pendingTasks}"
+                        state="Warning"/>
+
+                    <ObjectStatus
+                        title="Completed"
+                        text="{tasks>/completedTasks}"
+                        state="Success"/>
+
+                </HBox>
+
+                <!-- Add New Task -->
+                <Panel
+                    headerText="Add New Task"
+                    class="sapUiSmallMarginBottom">
+
+                    <content>
+                        <HBox alignItems="Center">
+
+                            <Input
+                                value="{tasks>/newTask}"
+                                placeholder="Enter your task..."
+                                submit=".onAddTask"
+                                class="sapUiSmallMarginEnd"/>
+
+                            <Button
+                                text="Add Task"
+                                icon="sap-icon://add"
+                                type="Emphasized"
+                                press=".onAddTask"/>
+
+                        </HBox>
+                    </content>
+
+                </Panel>
+
+                <!-- Task List -->
+                <Panel headerText="Today's Tasks">
+
+                    <content>
+                        <List
+                            items="{tasks>/tasks}"
+                            noDataText="No tasks available. Add your first task!">
+
+                            <CustomListItem>
+
+                                <HBox
+                                    alignItems="Center"
+                                    justifyContent="SpaceBetween"
+                                    class="sapUiSmallMargin">
+
+                                    <CheckBox
+                                        selected="{tasks>done}"
+                                        text="{tasks>title}"
+                                        select=".onToggleTask"
+                                        width="100%"/>
+
+                                    <Button
+                                        icon="sap-icon://delete"
+                                        type="Transparent"
+                                        tooltip="Delete task"
+                                        press=".onDeleteTask"/>
+
+                                </HBox>
+
+                            </CustomListItem>
+
+                        </List>
+                    </content>
+
+                </Panel>
+
+            </VBox>
+        </content>
+
+    </Page>
+
+</mvc:View>
